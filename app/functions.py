@@ -81,9 +81,7 @@ def get_embedding_function(api_key):
     Returns:
         OpenAIEmbeddings: An OpenAIEmbeddings object, which can be used to create vector embeddings from text.
     """
-    embeddings = OpenAIEmbeddings(
-        model="text-embedding-ada-002", openai_api_key=api_key
-    )
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004", google_api_key=api_key)
     return embeddings
 
 
