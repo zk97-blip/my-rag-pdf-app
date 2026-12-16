@@ -111,6 +111,9 @@ def create_vectorstore(chunks, embedding_function, file_name, vector_store_path=
             unique_ids.add(id)
             unique_chunks.append(chunk)        
 
+    if not unique_chunks:
+        raise ValueError("No selectable text found in this PDF. It appears to be a scanned image. Please upload a text-based PDF.")
+
     # Create a new Chroma database from the documents
     vectorstore = Chroma.from_documents(documents=unique_chunks, 
                                         collection_name=clean_filename(file_name),
