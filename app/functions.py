@@ -14,19 +14,12 @@ import pandas as pd
 import re
 
 def clean_filename(filename):
-    """
-    Remove "(number)" pattern from a filename 
-    (because this could cause error when used as collection name when creating Chroma database).
-
-    Parameters:
-        filename (str): The filename to clean
-
-    Returns:
-        str: The cleaned filename
-    """
-    # Regular expression to find "(number)" pattern
-    new_filename = re.sub(r'\s\(\d+\)', '', filename)
-    return new_filename
+    name = os.path.splitext(filename)[0]
+    name = re.sub(r"[^a-zA-Z0-9_-]", "_", name)
+    name = re.sub(r"_+", "_", name).strip("_-")
+    if len(name) < 3:
+        name = name + "_doc"
+    return name[:60]
 
 def get_pdf_text(uploaded_file): 
     """
